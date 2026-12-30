@@ -10,6 +10,12 @@
   const matchTemplate = document.getElementById("matchTemplate");
   const matchURI = document.getElementById("matchURI");
 
+  function showResult(result) {
+    for (const panel of [matchSuccess, matchFailure, matchError]) {
+      panel.hidden = panel !== result;
+    }
+  }
+
   function executeMatch() {
     const currentURL = new URL(document.location.href);
     currentURL.searchParams.set("matchTemplate", matchTemplate.value);
@@ -29,26 +35,20 @@
             null,
             2
           );
-          matchFailure.classList.remove("show");
-          matchError.classList.remove("show");
-          matchSuccess.classList.add("show");
+          showResult(matchSuccess);
 
           return;
         }
 
         if (false === data.Match) {
-          matchSuccess.classList.remove("show");
-          matchError.classList.remove("show");
-          matchFailure.classList.add("show");
+          showResult(matchFailure);
 
           return;
         }
 
         if (data.Error) {
-          matchFailure.classList.remove("show");
-          matchSuccess.classList.remove("show");
           matchError.querySelector("h4").textContent = data.Error;
-          matchError.classList.add("show");
+          showResult(matchError);
         }
       });
   }
